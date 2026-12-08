@@ -80,43 +80,29 @@ jobs:
       - run: cd build-debian; /bin/bash < upload.sh
       - run: ci/git-push.sh build-debian
 
-  build-flatpak-arm64-2408:
+  build-flatpak-arm64-2508:
     machine:
       image: ubuntu-2204:current
     resource_class: arm.medium
     environment:
       - OCPN_TARGET: flatpak-arm64
       - CMAKE_BUILD_PARALLEL_LEVEL: 2
-      - BRANCH: beta
-    parameters:
-      cache-key:
-        type: string
-        # Update the last part, here v2, to invalidate cache
-        default: "fp-arm20-v3"
-    <<: *flatpak-steps
-
-
-  build-flatpak-x86-2408:
-    machine:
-      image: ubuntu-2204:current
-    environment:
-      - OCPN_TARGET: flatpak
-      - CMAKE_BUILD_PARALLEL_LEVEL: 2
       - BRANCH: stable
     parameters:
       cache-key:
         type: string
         # Update the last part, here v2, to invalidate cache
-        default: "fp-x86-20-v3"
+        default: "fp-arm20-v4
     <<: *flatpak-steps
 
+ 
   build-flatpak-x86-2508:
     machine:
       image: ubuntu-2204:current
     environment:
       - OCPN_TARGET: flatpak
       - CMAKE_BUILD_PARALLEL_LEVEL: 2
-      - BRANCH: beta
+      - BRANCH: stable
     parameters:
       cache-key:
         type: string
@@ -185,10 +171,7 @@ workflows:
   build_all:
     jobs:
 
-      - build-flatpak-arm64-2408:
-          <<: *std-filters
-
-      - build-flatpak-x86-2408:
+      - build-flatpak-arm64-2508:
           <<: *std-filters
 
       - build-flatpak-x86-2508:

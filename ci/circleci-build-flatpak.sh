@@ -17,10 +17,10 @@ echo "Using manifest file: $MANIFEST"
 set -x
 
 if [[ "$BRANCH" == beta ]]; then
-  export SDK=25.08
+  export SDK=26.08
   export FLATHUB_REPO=flathub-beta
 else
-  export SDK=24.08
+  export SDK=25.08
   export FLATHUB_REPO=flathub
 fi
 
