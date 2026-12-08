@@ -92,7 +92,7 @@ jobs:
       cache-key:
         type: string
         # Update the last part, here v2, to invalidate cache
-        default: "fp-arm20-v2"
+        default: "fp-arm20-v3"
     <<: *flatpak-steps
 
 
@@ -107,7 +107,7 @@ jobs:
       cache-key:
         type: string
         # Update the last part, here v2, to invalidate cache
-        default: "fp-x86-20-v2"
+        default: "fp-x86-20-v3"
     <<: *flatpak-steps
 
   build-flatpak-x86-2508:
@@ -121,7 +121,7 @@ jobs:
       cache-key:
         type: string
         # Update the last part, here v2, to invalidate cache
-        default: "fp-x86-20-v3"
+        default: "fp-x86-20-v4"
     <<: *flatpak-steps
 
   build-macos-universal:
