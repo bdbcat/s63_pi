@@ -92,7 +92,7 @@ jobs:
       cache-key:
         type: string
         # Update the last part, here v2, to invalidate cache
-        default: "fp-arm20-v4
+        default: "fp-arm20-v4"
     <<: *flatpak-steps
 
  
